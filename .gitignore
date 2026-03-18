@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+# Optional npm cache directory
+.npm
+
+# Build output
+/build
+/dist
+/coverage
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs and other temporary files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS and Editor files
+.DS_Store           # macOS files
+.vscode/            # VS Code directory
+*.sublime-workspace # Sublime Text files
+.idea/              # IntelliJ/WebStorm IDE directory
+Thumbs.db           # Windows files
