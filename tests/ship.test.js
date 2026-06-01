@@ -21,7 +21,7 @@ describe('Ship', () => {
   })
 
 
-  describe.skip('isSunk()', () => {
+  describe('isSunk()', () => {
     let ship;
     let shipLength = 2;
 
@@ -38,15 +38,33 @@ describe('Ship', () => {
       expect(ship.isSunk()).toBe(false);
     })
 
-    test('should return true when hit reaches ship length', () => {
-      for (let i = 0; i < shipLength; i++) {
+    test('should return false when hits does not reach max', () => {
+      let tries = shipLength - 1; // less than shipLength by 1 
+      
+      for (let i = 0; i < tries; i++) {
         ship.hit();
       }
 
       expect(ship.isSunk()).toBe(false); 
     })
+
+    test('should return true when hits reaches exact ship length', () => {
+      for (let i = 0; i < shipLength; i++) {
+        ship.hit();
+      }
+
+      expect(ship.isSunk()).toBe(true); 
+    })
+
+    test('should return true when hits is greater than exact ship length', () => {
+      let tries = shipLength + 1;
+
+      for (let i = 0; i < tries; i++) {
+        ship.hit();
+      }
+
+      expect(ship.isSunk()).toBe(true); 
+    })
   })
-
-
   
 })
