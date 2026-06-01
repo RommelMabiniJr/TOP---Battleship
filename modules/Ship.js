@@ -1,11 +1,12 @@
-const Ship = (length) => {
+const Ship = (length = 0) => {
   let numOfHits = 0;
 
   const hit = () => {
-    numOfHits = numOfHits++;
+    numOfHits += 1;
   }
   
-  const isSunk = () => false;
+  const isSunk = () => numOfHits >= length;
+  
 
   return {
     isSunk,
