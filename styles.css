@@ -1,0 +1,183 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+    background: #f5f7fa;
+    font-family: "Inter", "Roboto", sans-serif;
+    padding: 40px 20px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: -0.5px;
+}
+
+.boards-container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.board-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.board-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #555;
+}
+
+/* Battleship board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 38px);
+    grid-template-rows: repeat(10, 38px);
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Individual grid cell */
+.cell {
+    width: 38px;
+    height: 38px;
+    background: #f8fafc;
+    border: 1px solid #dfe3e8;
+    cursor: pointer;
+    position: relative;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
+}
+
+.cell:hover {
+    background: #eef2f7;
+    border-color: #aab4c0;
+    transform: scale(1.02);
+}
+
+/* Disable hover effects on already-attacked cells */
+.cell.hit,
+.cell.miss {
+    cursor: default;
+    transform: none;
+}
+
+.cell.hit:hover,
+.cell.miss:hover {
+    transform: none;
+}
+
+/* Ship - shown on player's own board */
+.cell.ship {
+    background: #2d3748;
+    border: 1px solid #1a202c;
+}
+
+.cell.ship:hover {
+    background: #4a5568;
+}
+
+/* Hit marker - red X on dark background */
+.cell.hit {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.cell.hit::before,
+.cell.hit::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 3px;
+    background: #dc2626;
+    border-radius: 2px;
+    top: 50%;
+    left: 50%;
+}
+
+.cell.hit::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cell.hit::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Hit on a visible ship cell */
+.cell.ship.hit {
+    background: #991b1b;
+    border-color: #7f1d1d;
+}
+
+.cell.ship.hit::before,
+.cell.ship.hit::after {
+    background: #ffffff;
+}
+
+/* Miss marker - grayed out */
+.cell.miss {
+    background: #e8ecf0;
+    border-color: #cbd5e0;
+}
+
+.cell.miss::before {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #a0aec0;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cell.miss:hover {
+    background: #e2e8f0;
+}
+
+/* Player turn label */
+.player-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #374151;
+    padding: 10px 24px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.player-name.game-over {
+    background: #1a1a2e;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border-color: #1a1a2e;
+}
+
+.hidden {
+    display: none;
+}

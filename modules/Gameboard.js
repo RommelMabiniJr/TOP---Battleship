@@ -183,7 +183,9 @@ const Gameboard = (shipsArray) => {
     isAllShipsSunk,
     getRandomSlot,
     getShipCoordMap: () => shipCoordMap,
-    getShips: () => ships
+    getAttacksList: () => attacksList,
+    getShips: () => ships,
+    getGrid: () => grid
   }
 }
 
